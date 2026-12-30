@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #1b1b1b; background: #fff; }
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+.note, .tag { font-size: 0.85rem; color: #555; }
+.tag { color: #6b3fa0; }
+.warning { background: #fff3cd; }
+.badge { padding: 0.1rem 0.5rem; border-radius: 4px; white-space: nowrap; }
+.late { background: #b3261e; color: #fff; }
+.at-risk { background: #ffd666; color: #1b1b1b; }
