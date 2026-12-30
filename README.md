@@ -99,5 +99,5 @@ Ties go to the order closest to delivery, then by reference. Each pick has a sug
 
 ## Links
 
-- **Video:** [TODO: Add the project walkthrough link, if available.]
-- **Hosted version:** Deployed on Render — [TODO: Add the Render URL.]
+- **Video:** - https://drive.google.com/file/d/1Rkcy3uZSDKFZ5PzGmDQrCuTD21EnCo4m/view?usp=drive_link
+- **Hosted version:** Deployed on Render — https://papertrail-order-tracker-0fux.onrender.com/
