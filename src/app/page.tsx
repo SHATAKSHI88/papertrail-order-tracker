@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TODAY } from "@/lib/config";
 import { db } from "@/lib/db";
 import { formatDay, SERVICE_LABELS, STAGE_LABELS } from "@/lib/labels";
@@ -58,7 +59,7 @@ export default async function OrderListPage({ searchParams }: Props) {
             {rows.map((row) => (
               <tr key={row.reference}>
                 <td>
-                  {row.reference}
+                  <Link href={`/orders/${row.reference}`}>{row.reference}</Link>
                   {row.possibleDuplicate && <div className="tag">Possible duplicate</div>}
                 </td>
                 <td>{row.customerName}</td>
