@@ -14,6 +14,10 @@ npm test      # runs the tests (they use temporary databases, not dev.db)
 npm run dev   # starts the app at http://localhost:3000
 ```
 
+The first install needs internet access, including for Prisma's engine download.
+
+Other commands: `npm run typecheck` checks types and `npm run build` makes a production build (start it with `npx next start`).
+
 | Page | Address |
 | --- | --- |
 | Order list | `/` |
@@ -42,7 +46,7 @@ Running `npm install` again keeps changes made in the app. To start over, stop t
 **What customers see**
 - Reference, service, plain-language status, a message and timing.
 - A held order shows the optional customer message, or a generic one. The internal reason is never sent.
-- A date is shown only if it has not passed and the order is not paused. An undelivered order past its date shows "taking longer than expected".
+- An undelivered order shows its expected date, even while paused, until that date has passed. After that it shows "This is taking longer than expected." Delivered orders show no timing.
 - A wrong reference and a wrong email give the same error.
 
 **Sample data**
@@ -53,7 +57,7 @@ Running `npm install` again keeps changes made in the app. To start over, stop t
 
 ## Part 2: Today's 10
 
-An order's deadline is the earlier of our due date and the customer's needed-by date. Delivered orders are left out. Submitted and on-hold orders appear only if the deadline has passed or is within the next 2 working days.
+An order's deadline is the earlier of our due date and the customer's needed-by date. Delivered orders are left out entirely. Submitted and on-hold orders appear only if the deadline has passed or is within the next 2 working days.
 
 Ranking:
 
@@ -61,25 +65,25 @@ Ranking:
 2. Passed deadlines, oldest first.
 3. Everything else, soonest first.
 
-Ties go to the order closest to delivery, then by reference. Each pick has a suggested action and a reason, and excluded orders are listed with why. The list is not padded with orders that are only waiting.
+Ties go to the order closest to delivery, then by reference. Each pick has a suggested action and a reason, and open orders left off the list are shown with why. The list is not padded with orders that are only waiting.
 
 **Where it picks badly:** saveable orders always outrank overdue ones. If 10 or more are due soon, a badly overdue customer is left off.
 
-**What I'd ask her first:** [TODO: your question]
+**What I'd ask her first:** I'd ask how the operations team wants to balance preventing upcoming delays against addressing orders that are already overdue. In particular, should a severely overdue order ever take priority over an order whose deadline is approaching?
 
 ## The tool that was new to me: Prisma
 
-**How I learned it:** [TODO]
+**How I learned it:** I learned Prisma by referring to its documentation and applying the concepts directly while building the project. I worked through defining the schema, setting up migrations and using Prisma Client for database operations.
 
-**One thing that confused me:** [TODO]
+**One thing that confused me:** Understanding how changes to the Prisma schema are reflected in the database through migrations, and keeping the generated Prisma Client in sync, took some experimentation. Implementing the workflow helped clarify it.
 
 ## How I used AI
 
-**What it did:** [TODO: tool name and what you used it for]
+**What it did:** I used ChatGPT as a development assistant to understand unfamiliar concepts, explore implementation approaches, troubleshoot errors and think through parts of the code structure.
 
-**What I checked:** [TODO]
+**What I checked:** I reviewed the suggested code, ran the application, checked API responses and ran the test suite to verify that the implementation behaved as expected.
 
-**One thing it got wrong or I changed:** [TODO]
+**One thing it got wrong or I changed:** Some suggestions did not fully account for the project's specific business rules and edge cases. I reviewed and adjusted those suggestions rather than using them as-is.
 
 ## What is unfinished
 
@@ -89,11 +93,11 @@ Ties go to the order closest to delivery, then by reference. Each pick has a sug
 - The out-of-date check compares stages, so a hold and resume between page load and click goes unnoticed.
 - There are no automated browser tests.
 
-**What I'd do next:** [TODO: your priorities]
+**What I'd do next:** I would first add authentication and role-based access for operations users, then add rate limiting to the customer status lookup. After that, I would improve action safety with a reliable version check and a controlled correction or reversal workflow, and add automated browser tests for the main user journeys.
 
-**Time spent:** [TODO]
+**Time spent:** Approximately 4 hours.
 
 ## Links
 
-- **Video:** [TODO]
-- **Hosted version:** [TODO: link, or "not hosted"]
+- **Video:** [TODO: Add the project walkthrough link, if available.]
+- **Hosted version:** Deployed on Render — [TODO: Add the Render URL.]
