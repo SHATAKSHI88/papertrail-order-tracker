@@ -47,7 +47,7 @@ export default function StatusForm() {
       {error && <p role="alert" className="error">{error}</p>}
 
       {result && (
-        <section aria-live="polite">
+        <section aria-live="polite" className="result">
           <h2>{result.status}</h2>
           <p>{result.service}, order {result.reference}</p>
           <p>{result.message}</p>

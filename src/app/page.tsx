@@ -14,9 +14,20 @@ export default async function OrderListPage({ searchParams }: Props) {
 
   return (
     <main>
-      <h1>PaperTrail orders</h1>
-      <p>Today is {formatDay(TODAY)}.</p>
-      <p><Link href="/today">Today’s 10: what to work on first →</Link></p>
+      <h1>Orders</h1>
+      <p className="lede">Today is {formatDay(TODAY)}.</p>
+
+      <nav className="summary" aria-label="Quick filters">
+        <Link href="/" aria-current={!filters.stage && !filters.status ? "true" : undefined}>
+          <strong>{all.length}</strong>All orders
+        </Link>
+        <Link href="/?status=LATE" className="is-late" aria-current={filters.status === "LATE" ? "true" : undefined}>
+          <strong>{all.filter((row) => row.urgency === "LATE").length}</strong>Late
+        </Link>
+        <Link href="/?status=AT_RISK" className="is-risk" aria-current={filters.status === "AT_RISK" ? "true" : undefined}>
+          <strong>{all.filter((row) => row.urgency === "AT_RISK").length}</strong>At risk
+        </Link>
+      </nav>
 
       {/* A plain GET form: the filters end up in the URL, with no client code. */}
       <form key={`${filters.stage}-${filters.status}`} className="filters">
@@ -59,13 +70,13 @@ export default async function OrderListPage({ searchParams }: Props) {
           <tbody>
             {rows.map((row) => (
               <tr key={row.reference}>
-                <td>
+                <td data-label="Reference">
                   <Link href={`/orders/${row.reference}`}>{row.reference}</Link>
                   {row.possibleDuplicate && <div className="tag">Possible duplicate</div>}
                 </td>
-                <td>{row.customerName}</td>
-                <td>{SERVICE_LABELS[row.service]}</td>
-                <td>
+                <td data-label="Customer">{row.customerName}</td>
+                <td data-label="Service">{SERVICE_LABELS[row.service]}</td>
+                <td data-label="Stage">
                   {STAGE_LABELS[row.stage]}
                   {row.stage === "ON_HOLD" && (
                     <div className="note">
@@ -74,12 +85,12 @@ export default async function OrderListPage({ searchParams }: Props) {
                     </div>
                   )}
                 </td>
-                <td>{formatDay(row.due)}</td>
-                <td className={row.neededBeforeDue ? "warning" : undefined}>
+                <td data-label="Due">{formatDay(row.due)}</td>
+                <td data-label="Needed by" className={row.neededBeforeDue ? "warning" : undefined}>
                   {row.neededBy ? formatDay(row.neededBy) : "–"}
                   {row.neededBeforeDue && <div className="note">Needed before due date</div>}
                 </td>
-                <td>
+                <td data-label="Status">
                   {row.urgency === "LATE" && <span className="badge late">Late</span>}
                   {row.urgency === "AT_RISK" && <span className="badge at-risk">At risk</span>}
                 </td>

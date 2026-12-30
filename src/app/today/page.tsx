@@ -15,15 +15,14 @@ export default async function TodayPage() {
 
   return (
     <main>
-      <p><Link href="/">← All orders</Link></p>
       <h1>Today’s {PICK_LIMIT}</h1>
-      <p>{formatDay(TODAY)}: {picks.length} orders to work on.</p>
+      <p className="lede">{formatDay(TODAY)}: {picks.length} orders to work on.</p>
 
-      <ol>
+      <ol className="picks">
         {picks.map((pick) => (
           <li key={pick.reference} className="pick">
             <Link href={`/orders/${pick.reference}`}>{pick.reference}</Link> {pick.customerName}
-            {" · "}<strong>{pick.action}</strong>
+            <strong>{pick.action}</strong>
             <div className="note">{STAGE_LABELS[pick.stage]}. {pick.reason}.</div>
           </li>
         ))}
