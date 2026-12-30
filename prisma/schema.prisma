@@ -4,9 +4,64 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
-// Which kind of database we use. The file path is in prisma7.config.ts.
+// Which kind of database we use. The file path is in src/lib/database-url.ts.
 datasource db {
   provider = "sqlite"
 }
 
-// Models (tables) are added in step 2.
+enum Service {
+  POLICE_CERT
+  APOSTILLE
+  FINGERPRINT
+}
+
+enum Stage {
+  RECEIVED
+  DOCS_CHECKED
+  SUBMITTED
+  ISSUED
+  DELIVERED
+  ON_HOLD
+}
+
+enum Action {
+  ADVANCE
+  HOLD
+  RESUME
+}
+
+// Calendar dates are "YYYY-MM-DD" text, so timezones can't shift them.
+model Order {
+  reference         String  @id
+  customerName      String
+  email             String
+  service           Service
+  receivedOn        String
+  stage             Stage
+  stageSince        String
+  neededBy          String?
+  heldFrom          Stage?
+  holdReason        String? // internal: never shown to customers
+  holdMessage       String? // optional text the customer may see
+  possibleDuplicate Boolean @default(false)
+
+  events OrderEvent[]
+}
+
+// One row for each change made in the app.
+model OrderEvent {
+  id             Int      @id @default(autoincrement())
+  orderReference String
+  action         Action
+  fromStage      Stage
+  toStage        Stage
+  reason         String?
+  holdMessage    String?
+  actor          String
+  onDate         String // the app's "today"
+  createdAt      DateTime @default(now()) // the real clock
+
+  order Order @relation(fields: [orderReference], references: [reference])
+
+  @@index([orderReference])
+}

@@ -10,7 +10,7 @@
     "build": "next build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate && prisma migrate deploy && prisma db seed"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "7.10.1",
