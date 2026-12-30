@@ -16,6 +16,7 @@ export default async function OrderListPage({ searchParams }: Props) {
     <main>
       <h1>PaperTrail orders</h1>
       <p>Today is {formatDay(TODAY)}.</p>
+      <p><Link href="/today">Today’s 10: what to work on first →</Link></p>
 
       {/* A plain GET form: the filters end up in the URL, with no client code. */}
       <form key={`${filters.stage}-${filters.status}`} className="filters">

@@ -7,7 +7,7 @@ export const TARGET_DAYS: Record<Service, number> = {
   FINGERPRINT: 3,
 };
 
-const AT_RISK_DAYS = 2;
+export const AT_RISK_DAYS = 2;
 
 export type Urgency = "LATE" | "AT_RISK" | null;
 

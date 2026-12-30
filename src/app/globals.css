@@ -16,3 +16,4 @@ dd { margin: 0; }
 .actions label, .actions fieldset { align-self: stretch; }
 .actions fieldset button { align-self: flex-start; }
 .error { color: #b3261e; margin: 0; }
+.pick { margin-bottom: 0.75rem; }

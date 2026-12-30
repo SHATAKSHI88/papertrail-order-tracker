@@ -1,7 +1,7 @@
 import type { Stage } from "../generated/prisma/enums";
 
 // The normal path, in order. ON_HOLD is a detour, not a step.
-const STAGES: Stage[] = ["RECEIVED", "DOCS_CHECKED", "SUBMITTED", "ISSUED", "DELIVERED"];
+export const STAGES: Stage[] = ["RECEIVED", "DOCS_CHECKED", "SUBMITTED", "ISSUED", "DELIVERED"];
 
 export function nextStage(stage: Stage): Stage | null {
   const index = STAGES.indexOf(stage);
