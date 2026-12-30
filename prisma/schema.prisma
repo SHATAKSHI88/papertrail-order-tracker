@@ -1,0 +1,12 @@
+// Where Prisma writes the generated, typed client.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// Which kind of database we use. The file path is in prisma7.config.ts.
+datasource db {
+  provider = "sqlite"
+}
+
+// Models (tables) are added in step 2.
