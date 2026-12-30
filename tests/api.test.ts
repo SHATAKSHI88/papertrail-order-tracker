@@ -1,26 +1,8 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { createTempDb } from "./temp-db";
 
-// A throwaway database. This must be set before the database code is imported.
-const folder = mkdtempSync(join(tmpdir(), "papertrail-"));
-process.env.DATABASE_URL = `file:${join(folder, "test.db")}`;
-
-const { db } = await import("@/lib/db");
+const { db, cleanUp } = await createTempDb();
 const { POST } = await import("@/app/api/orders/[reference]/actions/route");
-
-// Create the tables by running our migration files.
-beforeAll(async () => {
-  const migrations = "prisma/migrations";
-  for (const entry of readdirSync(migrations, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const sql = readFileSync(join(migrations, entry.name, "migration.sql"), "utf8");
-    for (const statement of sql.split(";").filter((part) => part.trim())) {
-      await db.$executeRawUnsafe(statement);
-    }
-  }
-});
 
 // Every test starts with one RECEIVED order and no history.
 beforeEach(async () => {
@@ -39,10 +21,7 @@ beforeEach(async () => {
   });
 });
 
-afterAll(async () => {
-  await db.$disconnect();
-  rmSync(folder, { recursive: true, force: true });
-});
+afterAll(cleanUp);
 
 const advance = { actor: "Ravi", type: "ADVANCE", expectedStage: "RECEIVED", to: "DOCS_CHECKED" };
 const hold = { actor: "Ravi", type: "HOLD", expectedStage: "RECEIVED", reason: "Blurry scan" };
